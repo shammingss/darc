@@ -18,7 +18,7 @@ public final class EventKitBridge {
         self.onEventsUpdated = onUpdate
         let status = EKEventStore.authorizationStatus(for: .event)
 
-        if status == .fullAccess || status == .authorized {
+        if status == .fullAccess {
             registerObserver()
             fetchUpcomingEvents()
             return

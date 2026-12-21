@@ -536,6 +536,43 @@ public struct PresetZoomBounds: Codable, Sendable, Equatable {
     public var inspectorMax: Double
 }
 
+public extension ThemePresetDocument {
+    static let defaultObsidianDusk: ThemePresetDocument = {
+        let shadow = PresetShadow(color: "#00000073", offsetX: 0, offsetY: 16, blur: 40, spread: 0)
+        return ThemePresetDocument(
+            schemaVersion: 1,
+            id: "obsidian-dusk",
+            name: "Obsidian Dusk",
+            author: "Darc Studio",
+            appearance: "dark",
+            description: "Default matte obsidian minimalist preset.",
+            tokensRef: nil,
+            chrome: PresetChromeSection(
+                sidebar: PresetSidebar(background: "#12151DE6", tile: "#1A1F2B", rowHover: "#FFFFFF0A", divider: "#2A3142", controlBorder: "#333C52", widthExpanded: 224, widthCollapsed: 56, position: "left", compactMode: false, showRamTelemetry: true),
+                vibrancy: PresetVibrancy(material: "hudWindow", blendingMode: "behindWindow", blurRadius: 24, pillBlurRadius: 16, tintOpacity: 0.9, glassRim: "#FFFFFF1A", reduceTransparencyFallback: "#12151D"),
+                cornerRadius: PresetCornerRadius(windowInset: 12, sidebar: 16, drawer: 16, card: 10, tile: 6, chip: 4, pill: 9999, peekSheet: 16),
+                workspaceTint: PresetWorkspaceTint(mode: "subtle-rail", intensity: 0.16, inheritToCentralStation: true, lockSemanticStatusColors: true, defaultAccent: "#7BA4FF", workspaces: ["personal": "#7BA4FF"]),
+                peekChrome: PresetPeekChrome(backdropScrim: "#07090D99", surface: "#161B26D9", headerBar: "#12151DE6", border: "#FFFFFF1A", shadow: shadow, cornerRadius: 16, widthRatio: 0.78, heightRatio: 0.84, promoteBadgeColor: "#7BA4FF", showMemoryDisposalHint: true),
+                text: PresetText(primary: "#EEF1F7", secondary: "#9BA3B5", muted: "#687185", inverted: "#0E1015"),
+                commandBar: PresetCommandBar(surface: "#181C26CC", border: "#333C52", focusedBorder: "#7BA4FF", maxWidth: 480, height: 40)
+            ),
+            town: PresetTownSection(
+                paletteInheritance: "preset",
+                displayMode: "ambient-town",
+                lineStyle: "hairline-architectural",
+                ground: PresetTownGround(canvas: "#0E1015", grid: "#1C212E", gridPattern: "dots", gridDotSize: 1, plinth: "#131720", castShadow: "#07090D99"),
+                road: PresetTownRoad(stroke: "#252C3D", fill: "#131720", crosswalkTick: "#364057", strokeWidth: 1, style: "solid"),
+                buildingFaces: PresetTownBuildingFaces(top: "#252B3B", left: "#1E2330", right: "#181C26", greenhouseGlass: "#5BC28E22"),
+                outline: PresetTownOutline(hairline: "#364057", subtle: "#252C3D", selected: "#7BA4FF", widthDefault: 1, widthFocused: 1.5, dashPattern: []),
+                lanterns: PresetTownLanterns(intensity: 0.85, blurRest: 12, blurUrgent: 20, expiring: "#F5A623", expiringTint: "#F5A62324", overdue: "#E85D5D", overdueTint: "#E85D5D24", healthy: "#5BC28E", healthyTint: "#5BC28E22", calendarFocus: "#7BA4FF", calendarFocusTint: "#7BA4FF24", neutral: "#8892A6", neutralTint: "#8892A61F", districts: [:]),
+                glassCard: PresetTownGlassCard(drawerSurface: "#161B26D9", pillSurface: "#181C26CC", rimBorder: "#FFFFFF1A", divider: "#2A3142", rowHover: "#FFFFFF0A", blurRadius: 24, pillBlurRadius: 16, drawerShadow: shadow, pillShadow: shadow),
+                districts: [:],
+                zoom: PresetZoomBounds(default: 1.0, macroMin: 0.65, macroMax: 0.84, districtMin: 0.85, districtMax: 1.34, inspectorMin: 1.35, inspectorMax: 1.8)
+            )
+        )
+    }()
+}
+
 // MARK: - Hex Color Parsing Helper (Pure Swift)
 
 public struct RGBAColorComponents: Sendable, Equatable {
