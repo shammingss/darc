@@ -1,0 +1,223 @@
+{
+  "$schema": "https://darc.browser/schemas/theme-preset.v1.json",
+  "schemaVersion": 1,
+  "id": "moss-monolith",
+  "name": "Moss Monolith",
+  "author": "Darc Studio",
+  "appearance": "dark",
+  "description": "Muted charcoal-forest brutalist minimalism inspired by poured basalt concrete and Kyoto moss gardens: tighter 10px monolithic corners, mineral-sage wireframes, and calm burnished-brass lanterns.",
+  "tokensRef": null,
+  "chrome": {
+    "sidebar": {
+      "background": "#131815E8",
+      "tile": "#1C231F",
+      "rowHover": "#E8EFEA0A",
+      "divider": "#28322C",
+      "controlBorder": "#35423A",
+      "widthExpanded": 224,
+      "widthCollapsed": 56,
+      "position": "left",
+      "compactMode": false,
+      "showRamTelemetry": true
+    },
+    "vibrancy": {
+      "material": "hudWindow",
+      "blendingMode": "behindWindow",
+      "blurRadius": 20,
+      "pillBlurRadius": 14,
+      "tintOpacity": 0.91,
+      "glassRim": "#DCE8E018",
+      "reduceTransparencyFallback": "#131815"
+    },
+    "cornerRadius": {
+      "windowInset": 8,
+      "sidebar": 10,
+      "drawer": 10,
+      "card": 6,
+      "tile": 4,
+      "chip": 3,
+      "pill": 9999,
+      "peekSheet": 10
+    },
+    "workspaceTint": {
+      "mode": "subtle-rail",
+      "intensity": 0.14,
+      "inheritToCentralStation": true,
+      "lockSemanticStatusColors": true,
+      "defaultAccent": "#86C79F",
+      "workspaces": {
+        "personal": "#82B8C9",
+        "studio": "#A4B89E",
+        "build": "#7AA899",
+        "research": "#86948B"
+      }
+    },
+    "peekChrome": {
+      "backdropScrim": "#070A08A6",
+      "surface": "#171E1ADB",
+      "headerBar": "#131815E8",
+      "border": "#DCE8E018",
+      "shadow": {
+        "color": "#04070580",
+        "offsetX": 0,
+        "offsetY": 16,
+        "blur": 38,
+        "spread": 0
+      },
+      "cornerRadius": 10,
+      "widthRatio": 0.78,
+      "heightRatio": 0.84,
+      "promoteBadgeColor": "#86C79F",
+      "showMemoryDisposalHint": true
+    },
+    "text": {
+      "primary": "#E8EFEA",
+      "secondary": "#99A89E",
+      "muted": "#6E7E74",
+      "inverted": "#101412"
+    },
+    "commandBar": {
+      "surface": "#19211CCC",
+      "border": "#35423A",
+      "focusedBorder": "#86C79F",
+      "maxWidth": 480,
+      "height": 40
+    }
+  },
+  "town": {
+    "paletteInheritance": "preset",
+    "displayMode": "ambient-town",
+    "lineStyle": "monolith-solid",
+    "ground": {
+      "canvas": "#101412",
+      "grid": "#1D2520",
+      "gridPattern": "dots",
+      "gridDotSize": 1,
+      "plinth": "#151B18",
+      "castShadow": "#070A08A6"
+    },
+    "road": {
+      "stroke": "#28332C",
+      "fill": "#151B18",
+      "crosswalkTick": "#45544B",
+      "strokeWidth": 1,
+      "style": "solid"
+    },
+    "buildingFaces": {
+      "top": "#27312B",
+      "left": "#1F2722",
+      "right": "#181F1B",
+      "greenhouseGlass": "#6AC48E24"
+    },
+    "outline": {
+      "hairline": "#3D4A42",
+      "subtle": "#28332C",
+      "selected": "#86C79F",
+      "widthDefault": 1,
+      "widthFocused": 1.5,
+      "dashPattern": []
+    },
+    "lanterns": {
+      "intensity": 0.72,
+      "blurRest": 10,
+      "blurUrgent": 18,
+      "expiring": "#E8A642",
+      "expiringTint": "#E8A64224",
+      "overdue": "#DE645B",
+      "overdueTint": "#DE645B24",
+      "healthy": "#6AC48E",
+      "healthyTint": "#6AC48E24",
+      "calendarFocus": "#82B8C9",
+      "calendarFocusTint": "#82B8C924",
+      "neutral": "#86948B",
+      "neutralTint": "#86948B1F",
+      "districts": {
+        "clocktowerPlaza": "#82B8C9",
+        "pantryVault": "#E8A642",
+        "townHall": "#82B8C9",
+        "postOffice": "#E8A642",
+        "greenhouse": "#6AC48E",
+        "centralStation": "#86948B"
+      }
+    },
+    "glassCard": {
+      "drawerSurface": "#171E1ADB",
+      "pillSurface": "#19211CCC",
+      "rimBorder": "#DCE8E018",
+      "divider": "#28322C",
+      "rowHover": "#E8EFEA0A",
+      "blurRadius": 20,
+      "pillBlurRadius": 14,
+      "drawerShadow": {
+        "color": "#04070580",
+        "offsetX": 0,
+        "offsetY": 16,
+        "blur": 38,
+        "spread": 0
+      },
+      "pillShadow": {
+        "color": "#04070560",
+        "offsetX": 0,
+        "offsetY": 6,
+        "blur": 14,
+        "spread": 0
+      }
+    },
+    "districts": {
+      "clocktower": {
+        "enabled": true,
+        "x": 0,
+        "y": -170
+      },
+      "pantry": {
+        "enabled": true,
+        "x": 235,
+        "y": -55
+      },
+      "town-hall": {
+        "enabled": true,
+        "x": -235,
+        "y": -55
+      },
+      "post-office": {
+        "enabled": true,
+        "x": 215,
+        "y": 115
+      },
+      "greenhouse": {
+        "enabled": true,
+        "x": -215,
+        "y": 115
+      },
+      "central-station": {
+        "enabled": true,
+        "x": 0,
+        "y": 195
+      },
+      "clearinghouse": {
+        "enabled": false,
+        "x": 420,
+        "y": 30
+      },
+      "athenaeum": {
+        "enabled": false,
+        "x": -420,
+        "y": 30
+      },
+      "observatory": {
+        "enabled": false,
+        "x": 0,
+        "y": -300
+      }
+    },
+    "zoom": {
+      "default": 1.0,
+      "macroMin": 0.65,
+      "macroMax": 0.84,
+      "districtMin": 0.85,
+      "districtMax": 1.34,
+      "inspectorMin": 1.35,
+      "inspectorMax": 1.8
+    }
+  }
+}

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320" fill="none">
+  <title>Pantry &amp; Vault — Inventory &amp; Expiry Dates Tracker</title>
+  <desc>Architectural 30-degree isometric vector illustration of Darc Pantry and Vault in Obsidian Dusk palette.</desc>
+  <g id="Pantry-Vault">
+        <g id="Pantry-Cast-Shadow">
+          <polygon points="26.33,206 160,128.82 163.15,129.76 296.82,206.94 163.15,284.11 160,283.18" fill="#07090D" fill-opacity="0.55" stroke="none"/>
+          <polygon points="64.52,199.07 160,143.94 208.45,157.93 303.93,213.06 208.45,268.18 160,254.19" fill="#07090D" fill-opacity="0.55" stroke="none"/>
+        </g>
+        <g id="Pantry-Plinth">
+          <polygon points="26.33,206 160,283.18 160,276.25 26.33,199.07" fill="#181C26" stroke="#364057" stroke-width="1" stroke-linejoin="round"/>
+          <polygon points="160,283.18 293.67,206 293.67,199.07 160,276.25" fill="#0E1015" stroke="#364057" stroke-width="1" stroke-linejoin="round"/>
+          <polygon points="160,121.89 293.67,199.07 160,276.25 26.33,199.07" fill="#131720" stroke="#364057" stroke-width="1" stroke-linejoin="round"/>
+          <polygon points="160,130.08 279.49,199.07 160,268.06 40.51,199.07" fill="none" stroke="#252C3D" stroke-width="1" stroke-linejoin="round"/>
+          <line x1="241.57" y1="220.96" x2="248.66" y2="225.06" stroke="#252C3D" stroke-width="1" stroke-linecap="round"/>
+          <line x1="197.92" y1="246.16" x2="205.01" y2="250.26" stroke="#252C3D" stroke-width="1" stroke-linecap="round"/>
+        </g>
+        <g id="Pantry-Monolith">
+          <polygon points="66.16,199.07 160,253.25 160,146.15 66.16,91.97" fill="#1E2330" stroke="#364057" stroke-width="1" stroke-linejoin="round"/>
+          <polygon points="160,253.25 253.84,199.07 253.84,91.97 160,146.15" fill="#181C26" stroke="#364057" stroke-width="1" stroke-linejoin="round"/>
+          <polygon points="160,37.79 253.84,91.97 160,146.15 66.16,91.97" fill="#252B3B" stroke="#364057" stroke-width="1" stroke-linejoin="round"/>
+          <line x1="253.84" y1="169.78" x2="160" y2="223.96" stroke="#252C3D" stroke-width="1" stroke-linecap="round"/>
+          <line x1="253.84" y1="118.43" x2="160" y2="172.61" stroke="#252C3D" stroke-width="1" stroke-linecap="round"/>
+          <line x1="66.16" y1="192.14" x2="160" y2="246.32" stroke="#252C3D" stroke-width="1" stroke-linecap="round"/>
+          <line x1="160" y1="246.32" x2="253.84" y2="192.14" stroke="#252C3D" stroke-width="1" stroke-linecap="round"/>
+        </g>
+        <g id="Pantry-Facade-Ribs">
+          <polygon points="74.34,194.34 151.82,239.07 151.82,151.5 74.34,106.78" fill="#131720" stroke="#252C3D" stroke-width="1" stroke-linejoin="round"/>
+          <polygon points="76.11,197.26 79.12,198.99 79.12,113.94 76.11,112.21" fill="#1E2330" stroke="#364057" stroke-width="1" stroke-linejoin="round"/>
+          <polygon points="79.12,198.99 81.84,197.42 81.84,112.37 79.12,113.94" fill="#181C26" stroke="#364057" stroke-width="1" stroke-linejoin="round"/>
+          <polygon points="78.84,110.63 81.84,112.37 79.12,113.94 76.11,112.21" fill="#252B3B" stroke="#364057" stroke-width="1" stroke-linejoin="round"/>
+          <polygon points="84.3,201.98 87.3,203.72 87.3,118.67 84.3,116.93" fill="#1E2330" stroke="#364057" stroke-width="1" stroke-linejoin="round"/>
+          <polygon points="87.3,203.72 90.03,202.14 90.03,117.09 87.3,118.67" fill="#181C26" stroke="#364057" stroke-width="1" stroke-linejoin="round"/>
+          <polygon points="87.03,115.36 90.03,117.09 87.3,118.67 84.3,116.93" fill="#252B3B" stroke="#364057" stroke-width="1" stroke-linejoin="round"/>
+          <polygon points="92.48,206.71 95.48,208.44 95.48,123.39 92.48,121.66" fill="#1E2330" stroke="#364057" stroke-width="1" stroke-linejoin="round"/>
+          <polygon points="95.48,208.44 98.21,206.87 98.21,121.82 95.48,123.39" fill="#181C26" stroke="#364057" stroke-width="1" stroke-linejoin="round"/>
+          <polygon points="95.21,120.08 98.21,121.82 95.48,123.39 92.48,121.66" fill="#252B3B" stroke="#364057" stroke-width="1" stroke-linejoin="round"/>
+          <polygon points="100.67,211.43 103.67,213.17 103.67,128.12 100.67,126.38" fill="#1E2330" stroke="#364057" stroke-width="1" stroke-linejoin="round"/>
+          <polygon points="103.67,213.17 106.4,211.59 106.4,126.54 103.67,128.12" fill="#181C26" stroke="#364057" stroke-width="1" stroke-linejoin="round"/>
+          <polygon points="103.39,124.81 106.4,126.54 103.67,128.12 100.67,126.38" fill="#252B3B" stroke="#364057" stroke-width="1" stroke-linejoin="round"/>
+          <polygon points="108.85,216.16 111.85,217.89 111.85,132.84 108.85,131.11" fill="#1E2330" stroke="#364057" stroke-width="1" stroke-linejoin="round"/>
+          <polygon points="111.85,217.89 114.58,216.32 114.58,131.27 111.85,132.84" fill="#181C26" stroke="#364057" stroke-width="1" stroke-linejoin="round"/>
+          <polygon points="111.58,129.53 114.58,131.27 111.85,132.84 108.85,131.11" fill="#252B3B" stroke="#364057" stroke-width="1" stroke-linejoin="round"/>
+          <polygon points="117.03,220.88 120.04,222.62 120.04,137.57 117.03,135.83" fill="#1E2330" stroke="#364057" stroke-width="1" stroke-linejoin="round"/>
+          <polygon points="120.04,222.62 122.76,221.04 122.76,135.99 120.04,137.57" fill="#181C26" stroke="#364057" stroke-width="1" stroke-linejoin="round"/>
+          <polygon points="119.76,134.26 122.76,135.99 120.04,137.57 117.03,135.83" fill="#252B3B" stroke="#364057" stroke-width="1" stroke-linejoin="round"/>
+          <polygon points="125.22,225.61 128.22,227.34 128.22,142.29 125.22,140.56" fill="#1E2330" stroke="#364057" stroke-width="1" stroke-linejoin="round"/>
+          <polygon points="128.22,227.34 130.95,225.77 130.95,140.72 128.22,142.29" fill="#181C26" stroke="#364057" stroke-width="1" stroke-linejoin="round"/>
+          <polygon points="127.95,138.98 130.95,140.72 128.22,142.29 125.22,140.56" fill="#252B3B" stroke="#364057" stroke-width="1" stroke-linejoin="round"/>
+          <polygon points="133.4,230.33 136.4,232.07 136.4,147.02 133.4,145.28" fill="#1E2330" stroke="#364057" stroke-width="1" stroke-linejoin="round"/>
+          <polygon points="136.4,232.07 139.13,230.49 139.13,145.44 136.4,147.02" fill="#181C26" stroke="#364057" stroke-width="1" stroke-linejoin="round"/>
+          <polygon points="136.13,143.71 139.13,145.44 136.4,147.02 133.4,145.28" fill="#252B3B" stroke="#364057" stroke-width="1" stroke-linejoin="round"/>
+          <polygon points="141.59,235.06 144.59,236.79 144.59,151.74 141.59,150.01" fill="#1E2330" stroke="#364057" stroke-width="1" stroke-linejoin="round"/>
+          <polygon points="144.59,236.79 147.31,235.22 147.31,150.17 144.59,151.74" fill="#181C26" stroke="#364057" stroke-width="1" stroke-linejoin="round"/>
+          <polygon points="144.31,148.43 147.31,150.17 144.59,151.74 141.59,150.01" fill="#252B3B" stroke="#364057" stroke-width="1" stroke-linejoin="round"/>
+        </g>
+        <g id="Pantry-Roof-Parapet">
+          <polygon points="160,47.24 237.47,91.97 160,136.7 82.53,91.97" fill="#1E2330" stroke="#364057" stroke-width="1" stroke-linejoin="round"/>
+          <polygon points="160,47.24 237.47,91.97 237.47,97.64 160,52.91" fill="#181C26" stroke="#252C3D" stroke-width="1" stroke-linejoin="round"/>
+          <polygon points="160,47.24 82.53,91.97 82.53,97.64 160,52.91" fill="#131720" stroke="#252C3D" stroke-width="1" stroke-linejoin="round"/>
+          <polygon points="129.99,85.04 165.46,105.52 165.46,90.39 129.99,69.92" fill="#1E2330" stroke="#364057" stroke-width="1" stroke-linejoin="round"/>
+          <polygon points="165.46,105.52 195.46,88.19 195.46,73.07 165.46,90.39" fill="#181C26" stroke="#364057" stroke-width="1" stroke-linejoin="round"/>
+          <polygon points="160,52.59 195.46,73.07 165.46,90.39 129.99,69.92" fill="#252B3B" stroke="#364057" stroke-width="1" stroke-linejoin="round"/>
+          <line x1="160" y1="58.89" x2="140.9" y2="69.92" stroke="#252C3D" stroke-width="1" stroke-linecap="round"/>
+          <line x1="168.73" y1="63.93" x2="149.63" y2="74.96" stroke="#252C3D" stroke-width="1" stroke-linecap="round"/>
+          <line x1="177.46" y1="68.98" x2="158.36" y2="80" stroke="#252C3D" stroke-width="1" stroke-linecap="round"/>
+        </g>
+        <g id="Pantry-Recessed-Lightwell">
+          <polygon points="194.37,216.39 219.47,201.91 219.47,133.24 194.37,147.72" fill="#131720" stroke="#364057" stroke-width="1" stroke-linejoin="round"/>
+          <polygon points="216.74,200.96 216.74,137.33 210.19,141.11 210.19,197.18" fill="#1E2330" stroke="#252C3D" stroke-width="1" stroke-linejoin="round"/>
+          <polygon points="197.1,212.3 216.74,200.96 210.19,197.18 197.1,204.74" fill="#252B3B" stroke="#252C3D" stroke-width="1" stroke-linejoin="round"/>
+          <polygon points="197.1,204.74 210.19,197.18 210.19,141.11 197.1,148.67" fill="#0E1015" stroke="#252C3D" stroke-width="1" stroke-linejoin="round"/>
+          <polygon points="197.1,212.3 216.74,200.96 216.74,137.33 197.1,148.67" fill="none" stroke="#364057" stroke-width="1" stroke-linejoin="round"/>
+        </g>
+        <g id="Pantry-Amber-Lantern-Glow">
+          <polygon points="235.57,209.62 262.84,215.92 189.19,258.45 178.28,242.7" fill="#F5A623" fill-opacity="0.06" stroke="none"/>
+          <polygon points="223.83,216.39 244.57,222.06 199.83,247.89 190.01,235.92" fill="#F5A623" fill-opacity="0.14" stroke="none"/>
+          <polygon points="179.37,234.51 234.47,202.69 234.47,115.12 179.37,146.94" fill="#F5A623" fill-opacity="0.06" stroke="none"/>
+          <polygon points="189.46,221.75 224.38,201.59 224.38,127.88 189.46,148.04" fill="#F5A623" fill-opacity="0.13" stroke="none"/>
+          <polygon points="216.74,200.96 216.74,137.33 210.19,141.11 210.19,197.18" fill="#F5A623" fill-opacity="0.34" stroke="#F5A623" stroke-width="0.75" stroke-opacity="0.40" stroke-linejoin="round"/>
+          <polygon points="197.1,212.3 216.74,200.96 210.19,197.18 197.1,204.74" fill="#F5A623" fill-opacity="0.48" stroke="#F5A623" stroke-width="0.75" stroke-opacity="0.45" stroke-linejoin="round"/>
+          <polygon points="197.1,204.74 210.19,197.18 210.19,141.11 197.1,148.67" fill="#F5A623" stroke="#F5A623" stroke-width="1" stroke-linejoin="round"/>
+          <polygon points="200.51,198.36 206.79,194.74 206.79,147.49 200.51,151.11" fill="#EEF1F7" fill-opacity="0.42" stroke="none"/>
+          <polygon points="197.1,212.3 216.74,200.96 216.74,137.33 197.1,148.67" fill="none" stroke="#364057" stroke-width="1" stroke-linejoin="round"/>
+        </g>
+  </g>
+</svg>

@@ -1,0 +1,223 @@
+{
+  "$schema": "https://darc.browser/schemas/theme-preset.v1.json",
+  "schemaVersion": 1,
+  "id": "midnight-blueprint",
+  "name": "Midnight Blueprint",
+  "author": "Darc Studio",
+  "appearance": "dark",
+  "description": "Deep Prussian indigo cyanotype drafting table with luminous cobalt wireframes, dashed isometric construction lines, tighter instrument radii, and crisp cyan technical beacons.",
+  "tokensRef": null,
+  "chrome": {
+    "sidebar": {
+      "background": "#0C172EE6",
+      "tile": "#132342",
+      "rowHover": "#6CE5FF0D",
+      "divider": "#1F3661",
+      "controlBorder": "#2A477A",
+      "widthExpanded": 224,
+      "widthCollapsed": 56,
+      "position": "left",
+      "compactMode": false,
+      "showRamTelemetry": true
+    },
+    "vibrancy": {
+      "material": "hudWindow",
+      "blendingMode": "behindWindow",
+      "blurRadius": 22,
+      "pillBlurRadius": 14,
+      "tintOpacity": 0.9,
+      "glassRim": "#9CC4FF22",
+      "reduceTransparencyFallback": "#0C172E"
+    },
+    "cornerRadius": {
+      "windowInset": 10,
+      "sidebar": 12,
+      "drawer": 12,
+      "card": 8,
+      "tile": 4,
+      "chip": 4,
+      "pill": 9999,
+      "peekSheet": 12
+    },
+    "workspaceTint": {
+      "mode": "subtle-rail",
+      "intensity": 0.18,
+      "inheritToCentralStation": true,
+      "lockSemanticStatusColors": true,
+      "defaultAccent": "#6CE5FF",
+      "workspaces": {
+        "personal": "#6CE5FF",
+        "studio": "#9AB6FF",
+        "build": "#64DFDF",
+        "research": "#8AA6D1"
+      }
+    },
+    "peekChrome": {
+      "backdropScrim": "#04091499",
+      "surface": "#0F1D38DE",
+      "headerBar": "#0C172EE6",
+      "border": "#9CC4FF22",
+      "shadow": {
+        "color": "#02060F85",
+        "offsetX": 0,
+        "offsetY": 16,
+        "blur": 40,
+        "spread": 0
+      },
+      "cornerRadius": 12,
+      "widthRatio": 0.78,
+      "heightRatio": 0.84,
+      "promoteBadgeColor": "#6CE5FF",
+      "showMemoryDisposalHint": true
+    },
+    "text": {
+      "primary": "#EAF3FF",
+      "secondary": "#92AFD9",
+      "muted": "#6C8BBD",
+      "inverted": "#0A1326"
+    },
+    "commandBar": {
+      "surface": "#112140CF",
+      "border": "#2A477A",
+      "focusedBorder": "#6CE5FF",
+      "maxWidth": 480,
+      "height": 40
+    }
+  },
+  "town": {
+    "paletteInheritance": "preset",
+    "displayMode": "ambient-town",
+    "lineStyle": "technical-blueprint",
+    "ground": {
+      "canvas": "#0A1326",
+      "grid": "#172A4D",
+      "gridPattern": "isometric-lines",
+      "gridDotSize": 1,
+      "plinth": "#0E1B34",
+      "castShadow": "#040914A6"
+    },
+    "road": {
+      "stroke": "#2C4C82",
+      "fill": "#0E1B34",
+      "crosswalkTick": "#5C8AD1",
+      "strokeWidth": 1,
+      "style": "dashed"
+    },
+    "buildingFaces": {
+      "top": "#1A3159",
+      "left": "#132545",
+      "right": "#0E1C36",
+      "greenhouseGlass": "#4FD1A524"
+    },
+    "outline": {
+      "hairline": "#4F78B8",
+      "subtle": "#264373",
+      "selected": "#6CE5FF",
+      "widthDefault": 1,
+      "widthFocused": 1.5,
+      "dashPattern": [3, 3]
+    },
+    "lanterns": {
+      "intensity": 0.9,
+      "blurRest": 14,
+      "blurUrgent": 22,
+      "expiring": "#F6B03C",
+      "expiringTint": "#F6B03C26",
+      "overdue": "#F06A6A",
+      "overdueTint": "#F06A6A26",
+      "healthy": "#4FD1A5",
+      "healthyTint": "#4FD1A524",
+      "calendarFocus": "#6CE5FF",
+      "calendarFocusTint": "#6CE5FF24",
+      "neutral": "#8AA6D1",
+      "neutralTint": "#8AA6D120",
+      "districts": {
+        "clocktowerPlaza": "#6CE5FF",
+        "pantryVault": "#F6B03C",
+        "townHall": "#6CE5FF",
+        "postOffice": "#F6B03C",
+        "greenhouse": "#4FD1A5",
+        "centralStation": "#8AA6D1"
+      }
+    },
+    "glassCard": {
+      "drawerSurface": "#0F1D38DE",
+      "pillSurface": "#112140CF",
+      "rimBorder": "#9CC4FF22",
+      "divider": "#1F3661",
+      "rowHover": "#6CE5FF0D",
+      "blurRadius": 22,
+      "pillBlurRadius": 14,
+      "drawerShadow": {
+        "color": "#02060F85",
+        "offsetX": 0,
+        "offsetY": 16,
+        "blur": 40,
+        "spread": 0
+      },
+      "pillShadow": {
+        "color": "#02060F66",
+        "offsetX": 0,
+        "offsetY": 6,
+        "blur": 16,
+        "spread": 0
+      }
+    },
+    "districts": {
+      "clocktower": {
+        "enabled": true,
+        "x": 0,
+        "y": -170
+      },
+      "pantry": {
+        "enabled": true,
+        "x": 235,
+        "y": -55
+      },
+      "town-hall": {
+        "enabled": true,
+        "x": -235,
+        "y": -55
+      },
+      "post-office": {
+        "enabled": true,
+        "x": 215,
+        "y": 115
+      },
+      "greenhouse": {
+        "enabled": true,
+        "x": -215,
+        "y": 115
+      },
+      "central-station": {
+        "enabled": true,
+        "x": 0,
+        "y": 195
+      },
+      "clearinghouse": {
+        "enabled": false,
+        "x": 420,
+        "y": 30
+      },
+      "athenaeum": {
+        "enabled": false,
+        "x": -420,
+        "y": 30
+      },
+      "observatory": {
+        "enabled": false,
+        "x": 0,
+        "y": -300
+      }
+    },
+    "zoom": {
+      "default": 1.0,
+      "macroMin": 0.65,
+      "macroMax": 0.84,
+      "districtMin": 0.85,
+      "districtMax": 1.34,
+      "inspectorMin": 1.35,
+      "inspectorMax": 1.8
+    }
+  }
+}

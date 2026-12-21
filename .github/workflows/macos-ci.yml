@@ -1,0 +1,39 @@
+name: macOS Build & Test
+
+on:
+  push:
+    branches: [main, 'feat/**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-macos:
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show Swift & Xcode version
+        run: |
+          swift --version
+          xcodebuild -version || true
+
+      - name: Run DarcCore unit tests
+        run: swift test
+
+      - name: Build and bundle Darc.app
+        run: |
+          chmod +x scripts/build-app.sh
+          ./scripts/build-app.sh
+
+      - name: Archive Darc.app artifact
+        run: ditto -c -k --sequesterRsrc --keepParent dist/Darc.app dist/Darc-macOS-26.zip
+
+      - name: Upload Darc.app artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Darc-macOS-26
+          path: dist/Darc-macOS-26.zip
+          retention-days: 14
