@@ -220,6 +220,7 @@ struct DarcCoreTests {
           },
           "town": {
             "displayMode": "ambient-town",
+            "lineStyle": "hairline-architectural",
             "hideGlancePillsAtRest": false,
             "enableEventKitSync": true,
             "lanternIntensity": 0.85,
