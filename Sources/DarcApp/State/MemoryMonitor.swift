@@ -32,7 +32,10 @@ public final class MemoryMonitor {
             }
         }
         if result == KERN_SUCCESS {
-            shellFootprintMB = Double(info.phys_footprint) / (1024.0 * 1024.0)
+            let newMB = Double(info.phys_footprint) / (1024.0 * 1024.0)
+            if abs(newMB - shellFootprintMB) >= 0.5 || shellFootprintMB == 0 {
+                shellFootprintMB = newMB
+            }
         }
     }
 

@@ -55,11 +55,22 @@ public final class BrowserStore {
     public var showArchivePopover: Bool = false
     public var showDownloadsPopover: Bool = false
 
+    // Active tab navigation state (drives Concept A header controls)
+    public var activeCanGoBack: Bool = false
+    public var activeCanGoForward: Bool = false
+    public var activeIsLoading: Bool = false
+
     // Peek (Little Arc-Style Overlay)
     public var peekWebView: WKWebView?
     public var peekURL: URL?
     public var peekTitle: String = "Peek"
     public var peekIsLoading: Bool = false
+
+    // Linked OAuth / window.opener popup WKWebView (Google / YouTube sign-in)
+    public var popupWebView: WKWebView?
+    public var popupTitle: String = "Sign In"
+    public var popupURL: URL?
+
     public var lastToastMessage: String?
 
     // Coalesced Smart Balanced hibernation timer
@@ -105,7 +116,7 @@ public final class BrowserStore {
             bundledSVGsURL: Self.resourceBundle?.url(forResource: "SVG", withExtension: nil, subdirectory: "Resources")
         )
 
-        let loadedConfig = configStore.loadConfig()
+        let (loadedConfig, migratedFromV1) = configStore.loadConfigWithMigrationStatus()
         let loadedPresets = configStore.loadPresets(
             bundledPresetsURL: Self.resourceBundle?.url(forResource: "Presets", withExtension: nil, subdirectory: "Resources")
         )
@@ -118,6 +129,10 @@ public final class BrowserStore {
         self.activePresetDoc = fallbackPreset
         self.injections = configStore.loadInjections()
         self.customSVGs = configStore.loadCustomSVGs()
+
+        if migratedFromV1 {
+            webKitCoordinator.clearHTTPCaches()
+        }
 
         if let session = configStore.loadSession(), !session.workspaces.isEmpty {
             self.workspaces = session.workspaces
@@ -142,16 +157,23 @@ public final class BrowserStore {
             self.tabs = [
                 BrowserTabModel(
                     workspaceID: defaults[0].id,
-                    title: "Apple Developer",
-                    urlString: "https://developer.apple.com",
+                    title: "Google",
+                    urlString: "https://www.google.com",
+                    isPinned: true,
+                    isSleeping: true
+                ),
+                BrowserTabModel(
+                    workspaceID: defaults[0].id,
+                    title: "YouTube",
+                    urlString: "https://www.youtube.com",
                     isPinned: true,
                     isSleeping: true
                 ),
                 BrowserTabModel(
                     workspaceID: defaults[0].id,
                     folderID: sampleFolder.id,
-                    title: "Google",
-                    urlString: "https://www.google.com",
+                    title: "Apple Developer",
+                    urlString: "https://developer.apple.com",
                     isSleeping: true
                 )
             ]
@@ -348,6 +370,7 @@ public final class BrowserStore {
 
     public func showTownHomepage() {
         isTownHomepageActive = true
+        syncActiveWebViewNavigationState()
         persistSession()
     }
 
@@ -378,6 +401,7 @@ public final class BrowserStore {
         isTownHomepageActive = false
         _ = ensureWebView(for: tabID)
         enforceLiveTabCap()
+        syncActiveWebViewNavigationState()
         syncWorkspaceSummariesToTown()
         persistSession()
     }
@@ -392,6 +416,7 @@ public final class BrowserStore {
         }
         destroyWebView(for: tabID, saveState: false)
         tabs.removeAll { $0.id == tabID }
+        syncActiveWebViewNavigationState()
         syncWorkspaceSummariesToTown()
         persistSession()
     }
@@ -604,17 +629,73 @@ public final class BrowserStore {
         activeTabID = newTab.id
         isTownHomepageActive = false
         enforceLiveTabCap()
+        syncActiveWebViewNavigationState()
         syncWorkspaceSummariesToTown()
         persistSession()
         showToast("Promoted to \(activeWorkspace?.name ?? "Workspace") (zero reload)")
     }
 
-    // MARK: Web Actions (Zoom, Find-in-Page, Inspector, Metadata Callbacks)
+    // MARK: Linked OAuth / Popup Windows
+
+    public func openPopupWebView(configuration: WKWebViewConfiguration, initialURL: URL?) -> WKWebView {
+        dismissPopupWebView()
+        let webView = webKitCoordinator.makePopupWebView(configuration: configuration)
+        popupWebView = webView
+        popupURL = initialURL
+        popupTitle = initialURL?.host?.replacingOccurrences(of: "www.", with: "") ?? "Sign In"
+        return webView
+    }
+
+    public func dismissPopupWebView() {
+        if let webView = popupWebView {
+            webView.stopLoading()
+            webView.removeFromSuperview()
+        }
+        popupWebView = nil
+        popupURL = nil
+        popupTitle = "Sign In"
+    }
+
+    // MARK: Web Actions (Navigation, Zoom, Find-in-Page, Inspector, Metadata Callbacks)
 
     public func activeOrPeekWebView() -> WKWebView? {
         if let peekWebView { return peekWebView }
         guard !isTownHomepageActive, let activeTabID else { return nil }
         return liveWebViews[activeTabID]
+    }
+
+    public func syncActiveWebViewNavigationState() {
+        guard !isTownHomepageActive, let activeTabID, let wv = liveWebViews[activeTabID] else {
+            activeCanGoBack = false
+            activeCanGoForward = false
+            activeIsLoading = false
+            return
+        }
+        activeCanGoBack = wv.canGoBack
+        activeCanGoForward = wv.canGoForward
+        activeIsLoading = wv.isLoading
+    }
+
+    public func goBackActiveWebView() {
+        guard let wv = activeOrPeekWebView(), wv.canGoBack else { return }
+        wv.goBack()
+        syncActiveWebViewNavigationState()
+    }
+
+    public func goForwardActiveWebView() {
+        guard let wv = activeOrPeekWebView(), wv.canGoForward else { return }
+        wv.goForward()
+        syncActiveWebViewNavigationState()
+    }
+
+    public func reloadOrStopActiveWebView() {
+        guard let wv = activeOrPeekWebView() else { return }
+        if wv.isLoading {
+            wv.stopLoading()
+        } else {
+            wv.reload()
+        }
+        syncActiveWebViewNavigationState()
     }
 
     public func adjustPageZoom(delta: Double?) {
@@ -652,6 +733,9 @@ public final class BrowserStore {
         if let url {
             tabs[idx].urlString = url.absoluteString
             recordHistory(title: tabs[idx].title, url: url)
+        }
+        if tabID == activeTabID {
+            syncActiveWebViewNavigationState()
         }
     }
 

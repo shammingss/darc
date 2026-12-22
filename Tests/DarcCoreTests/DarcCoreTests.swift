@@ -152,4 +152,101 @@ struct DarcCoreTests {
         let translucent = RGBAColorComponents.parse(hex: "#161B26D9")
         #expect(abs(translucent.alpha - 217.0 / 255.0) < 0.005)
     }
+
+    @Test("ChromeConfig v0.2 defaults use Concept A floating sidebar and Avenir Next font")
+    func chromeConfigV2Defaults() {
+        let cfg = DarcConfig()
+        #expect(cfg.schemaVersion == 2)
+        #expect(cfg.chrome.sidebarAutoHide == true)
+        #expect(cfg.chrome.sidebarWidthExpanded == 240)
+        #expect(cfg.chrome.cornerRadius == 18)
+        #expect(cfg.chrome.sidebarFontFamily == "Avenir Next")
+    }
+
+    @Test("ConfigFileStore migrates legacy v1 config.json cleanly without losing custom settings")
+    func configV1ToV2Migration() throws {
+        let tempDir = FileManager.default.temporaryDirectory
+            .appendingPathComponent("darc-test-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: tempDir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: tempDir) }
+
+        let store = ConfigFileStore(rootURL: tempDir)
+        let legacyJSON = """
+        {
+          "schemaVersion": 1,
+          "activePreset": "warm-paper-blueprint",
+          "searchEngine": { "name": "Google", "queryTemplate": "https://www.google.com/search?q={query}", "bangs": {} },
+          "chrome": {
+            "sidebarPosition": "left",
+            "sidebarWidthExpanded": 224,
+            "sidebarWidthCollapsed": 56,
+            "sidebarAutoHide": false,
+            "compactMode": false,
+            "showRamTelemetry": true,
+            "cornerRadius": 16,
+            "vibrancyBlurRadius": 24,
+            "vibrancyTintOpacity": 0.9,
+            "workspaceTintEnabled": true
+          },
+          "peek": {
+            "mode": "shortcut-only",
+            "invertModifier": "shift",
+            "widthRatio": 0.78,
+            "heightRatio": 0.84,
+            "maxWidthPt": 1100,
+            "autoDismissOnNativeAppHandoffMs": 800,
+            "destroyWebViewOnDismiss": true,
+            "autoPeekDomains": []
+          },
+          "splitView": {
+            "townSplitDefaultRatio": 0.68,
+            "townPaneMinWidthPt": 320,
+            "townPaneDefaultSide": "right",
+            "mountFullCanvasAboveWidthPt": 640,
+            "unmountFullCanvasBelowWidthPt": 560,
+            "autoMinimalTextBelowWidthPt": 420,
+            "dividerWidth": 1,
+            "highlightActivePaneWithWorkspaceTint": true,
+            "preventDuplicateTownPanes": true
+          },
+          "memory": {
+            "idleHibernationMinutes": 5,
+            "maxLiveTabs": 6,
+            "exemptAudioTabs": true,
+            "exemptPinnedTabs": true,
+            "enableContentBlocker": true,
+            "contentBlockerAllowlist": [],
+            "autoArchiveHours": 12
+          },
+          "town": {
+            "displayMode": "ambient-town",
+            "hideGlancePillsAtRest": false,
+            "enableEventKitSync": true,
+            "lanternIntensity": 0.85,
+            "districts": {}
+          },
+          "keybindings": {}
+        }
+        """
+        try legacyJSON.write(to: store.configFileURL, atomically: true, encoding: .utf8)
+
+        let result = store.loadConfigWithMigrationStatus()
+        #expect(result.migratedFromV1 == true)
+        #expect(result.config.schemaVersion == 2)
+        #expect(result.config.activePreset == "warm-paper-blueprint")
+        #expect(result.config.chrome.sidebarAutoHide == true)
+        #expect(result.config.chrome.sidebarWidthExpanded == 240)
+        #expect(result.config.chrome.cornerRadius == 18)
+        #expect(result.config.chrome.sidebarFontFamily == "Avenir Next")
+
+        let secondLoad = store.loadConfigWithMigrationStatus()
+        #expect(secondLoad.migratedFromV1 == false)
+    }
+
+    @Test("SearchEngineConfig strictly encodes +, &, and spaces in Google search queries")
+    func searchQueryEncoding() throws {
+        let engine = SearchEngineConfig()
+        let url = try #require(engine.searchURL(for: "C++ & Swift 6?"))
+        #expect(url.absoluteString == "https://www.google.com/search?q=C%2B%2B%20%26%20Swift%206%3F")
+    }
 }

@@ -14,7 +14,7 @@
       "rowHover": "#FFFFFF0A",
       "divider": "#2A3142",
       "controlBorder": "#333C52",
-      "widthExpanded": 224,
+      "widthExpanded": 240,
       "widthCollapsed": 56,
       "position": "left",
       "compactMode": false,
@@ -31,7 +31,7 @@
     },
     "cornerRadius": {
       "windowInset": 12,
-      "sidebar": 16,
+      "sidebar": 18,
       "drawer": 16,
       "card": 10,
       "tile": 6,

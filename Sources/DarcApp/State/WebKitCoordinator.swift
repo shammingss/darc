@@ -8,6 +8,12 @@ import Foundation
 
 @MainActor
 public final class WebKitCoordinator {
+    /// Safari 26 identity tokens so Google & modern web apps serve the full interactive desktop experience
+    /// instead of legacy minimal fallback HTML.
+    public static let safariUserAgentSuffix = "Version/26.0 Safari/605.1.15"
+    public static let safariDesktopUserAgent =
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15"
+
     private var compiledRuleList: WKContentRuleList?
     private var compiledRuleKey: String = ""
     private var dataStoreCache: [UUID: WKWebsiteDataStore] = [:]
@@ -28,6 +34,16 @@ public final class WebKitCoordinator {
         let store = WKWebsiteDataStore(forIdentifier: workspace.dataStoreUUID)
         dataStoreCache[workspace.dataStoreUUID] = store
         return store
+    }
+
+    /// Flushes stale disk/memory HTTP caches (e.g. legacy minimal Google HTML cached before v0.2)
+    /// without removing cookies, local storage, or active sign-in sessions.
+    public func clearHTTPCaches() {
+        let types: Set<String> = [
+            WKWebsiteDataTypeDiskCache,
+            WKWebsiteDataTypeMemoryCache
+        ]
+        WKWebsiteDataStore.default().removeData(ofTypes: types, modifiedSince: .distantPast) {}
     }
 
     public func compileContentBlocker(
@@ -79,7 +95,11 @@ public final class WebKitCoordinator {
     ) -> WKWebViewConfiguration {
         let config = WKWebViewConfiguration()
         config.websiteDataStore = resolveDataStore(for: workspace, isPrivate: isPrivate)
+        config.applicationNameForUserAgent = Self.safariUserAgentSuffix
         config.preferences.isElementFullscreenEnabled = true
+        config.preferences.javaScriptCanOpenWindowsAutomatically = true
+        config.defaultWebpagePreferences.allowsContentJavaScript = true
+        config.defaultWebpagePreferences.preferredContentMode = .desktop
 
         let controller = WKUserContentController()
         if contentBlockerEnabled, let list = compiledRuleList {
@@ -126,6 +146,21 @@ public final class WebKitCoordinator {
             targetHost: targetHost
         )
         let webView = WKWebView(frame: .zero, configuration: config)
+        webView.customUserAgent = Self.safariDesktopUserAgent
+        webView.allowsBackForwardNavigationGestures = true
+        webView.allowsMagnification = true
+        webView.isInspectable = true
+        return webView
+    }
+
+    /// Creates a linked popup WKWebView using the exact configuration passed by WebKit's
+    /// `createWebViewWith` delegate so `window.opener` OAuth flows (Google/YouTube sign-in) work cleanly.
+    public func makePopupWebView(configuration: WKWebViewConfiguration) -> WKWebView {
+        configuration.applicationNameForUserAgent = Self.safariUserAgentSuffix
+        configuration.defaultWebpagePreferences.allowsContentJavaScript = true
+        configuration.defaultWebpagePreferences.preferredContentMode = .desktop
+        let webView = WKWebView(frame: .zero, configuration: configuration)
+        webView.customUserAgent = Self.safariDesktopUserAgent
         webView.allowsBackForwardNavigationGestures = true
         webView.allowsMagnification = true
         webView.isInspectable = true

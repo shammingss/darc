@@ -18,7 +18,7 @@ public struct DarcConfig: Codable, Sendable, Equatable {
     public var keybindings: [String: String]
 
     public init(
-        schemaVersion: Int = 1,
+        schemaVersion: Int = 2,
         activePreset: String = "obsidian-dusk",
         searchEngine: SearchEngineConfig = SearchEngineConfig(),
         chrome: ChromeConfig = ChromeConfig(),
@@ -92,7 +92,8 @@ public struct SearchEngineConfig: Codable, Sendable, Equatable {
     }
 
     private func expandTemplate(_ template: String, query: String) -> URL? {
-        let encoded = query.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? query
+        let allowed = CharacterSet.urlQueryAllowed.subtracting(CharacterSet(charactersIn: "&+=#?"))
+        let encoded = query.addingPercentEncoding(withAllowedCharacters: allowed) ?? query
         return URL(string: template.replacingOccurrences(of: "{query}", with: encoded))
     }
 }
@@ -109,6 +110,7 @@ public struct ChromeConfig: Codable, Sendable, Equatable {
     public var sidebarWidthExpanded: Double
     public var sidebarWidthCollapsed: Double
     public var sidebarAutoHide: Bool
+    public var sidebarFontFamily: String
     public var compactMode: Bool
     public var showRamTelemetry: Bool
     public var cornerRadius: Double
@@ -118,12 +120,13 @@ public struct ChromeConfig: Codable, Sendable, Equatable {
 
     public init(
         sidebarPosition: SidebarPosition = .left,
-        sidebarWidthExpanded: Double = 224,
+        sidebarWidthExpanded: Double = 240,
         sidebarWidthCollapsed: Double = 56,
-        sidebarAutoHide: Bool = false,
+        sidebarAutoHide: Bool = true,
+        sidebarFontFamily: String = "Avenir Next",
         compactMode: Bool = false,
         showRamTelemetry: Bool = true,
-        cornerRadius: Double = 16,
+        cornerRadius: Double = 18,
         vibrancyBlurRadius: Double = 24,
         vibrancyTintOpacity: Double = 0.90,
         workspaceTintEnabled: Bool = true
@@ -132,12 +135,42 @@ public struct ChromeConfig: Codable, Sendable, Equatable {
         self.sidebarWidthExpanded = sidebarWidthExpanded
         self.sidebarWidthCollapsed = sidebarWidthCollapsed
         self.sidebarAutoHide = sidebarAutoHide
+        self.sidebarFontFamily = sidebarFontFamily
         self.compactMode = compactMode
         self.showRamTelemetry = showRamTelemetry
         self.cornerRadius = cornerRadius
         self.vibrancyBlurRadius = vibrancyBlurRadius
         self.vibrancyTintOpacity = vibrancyTintOpacity
         self.workspaceTintEnabled = workspaceTintEnabled
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case sidebarPosition
+        case sidebarWidthExpanded
+        case sidebarWidthCollapsed
+        case sidebarAutoHide
+        case sidebarFontFamily
+        case compactMode
+        case showRamTelemetry
+        case cornerRadius
+        case vibrancyBlurRadius
+        case vibrancyTintOpacity
+        case workspaceTintEnabled
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.sidebarPosition = try container.decodeIfPresent(SidebarPosition.self, forKey: .sidebarPosition) ?? .left
+        self.sidebarWidthExpanded = try container.decodeIfPresent(Double.self, forKey: .sidebarWidthExpanded) ?? 240
+        self.sidebarWidthCollapsed = try container.decodeIfPresent(Double.self, forKey: .sidebarWidthCollapsed) ?? 56
+        self.sidebarAutoHide = try container.decodeIfPresent(Bool.self, forKey: .sidebarAutoHide) ?? true
+        self.sidebarFontFamily = try container.decodeIfPresent(String.self, forKey: .sidebarFontFamily) ?? "Avenir Next"
+        self.compactMode = try container.decodeIfPresent(Bool.self, forKey: .compactMode) ?? false
+        self.showRamTelemetry = try container.decodeIfPresent(Bool.self, forKey: .showRamTelemetry) ?? true
+        self.cornerRadius = try container.decodeIfPresent(Double.self, forKey: .cornerRadius) ?? 18
+        self.vibrancyBlurRadius = try container.decodeIfPresent(Double.self, forKey: .vibrancyBlurRadius) ?? 24
+        self.vibrancyTintOpacity = try container.decodeIfPresent(Double.self, forKey: .vibrancyTintOpacity) ?? 0.90
+        self.workspaceTintEnabled = try container.decodeIfPresent(Bool.self, forKey: .workspaceTintEnabled) ?? true
     }
 }
 
@@ -548,9 +581,9 @@ public extension ThemePresetDocument {
             description: "Default matte obsidian minimalist preset.",
             tokensRef: nil,
             chrome: PresetChromeSection(
-                sidebar: PresetSidebar(background: "#12151DE6", tile: "#1A1F2B", rowHover: "#FFFFFF0A", divider: "#2A3142", controlBorder: "#333C52", widthExpanded: 224, widthCollapsed: 56, position: "left", compactMode: false, showRamTelemetry: true),
+                sidebar: PresetSidebar(background: "#12151DE6", tile: "#1A1F2B", rowHover: "#FFFFFF0A", divider: "#2A3142", controlBorder: "#333C52", widthExpanded: 240, widthCollapsed: 56, position: "left", compactMode: false, showRamTelemetry: true),
                 vibrancy: PresetVibrancy(material: "hudWindow", blendingMode: "behindWindow", blurRadius: 24, pillBlurRadius: 16, tintOpacity: 0.9, glassRim: "#FFFFFF1A", reduceTransparencyFallback: "#12151D"),
-                cornerRadius: PresetCornerRadius(windowInset: 12, sidebar: 16, drawer: 16, card: 10, tile: 6, chip: 4, pill: 9999, peekSheet: 16),
+                cornerRadius: PresetCornerRadius(windowInset: 12, sidebar: 18, drawer: 16, card: 10, tile: 6, chip: 4, pill: 9999, peekSheet: 16),
                 workspaceTint: PresetWorkspaceTint(mode: "subtle-rail", intensity: 0.16, inheritToCentralStation: true, lockSemanticStatusColors: true, defaultAccent: "#7BA4FF", workspaces: ["personal": "#7BA4FF"]),
                 peekChrome: PresetPeekChrome(backdropScrim: "#07090D99", surface: "#161B26D9", headerBar: "#12151DE6", border: "#FFFFFF1A", shadow: shadow, cornerRadius: 16, widthRatio: 0.78, heightRatio: 0.84, promoteBadgeColor: "#7BA4FF", showMemoryDisposalHint: true),
                 text: PresetText(primary: "#EEF1F7", secondary: "#9BA3B5", muted: "#687185", inverted: "#0E1015"),

@@ -94,6 +94,11 @@ struct DarcApp: App {
                 }
                 .keyboardShortcut("s", modifiers: [.command, .control])
 
+                Button(store.config.chrome.sidebarAutoHide ? "Pin Sidebar Open" : "Auto-Hide Sidebar") {
+                    store.updateConfig { $0.chrome.sidebarAutoHide.toggle() }
+                }
+                .keyboardShortcut("s", modifiers: [.command, .option])
+
                 Button("Toggle Split View") {
                     if store.splitTabID != nil {
                         store.closeSplitView()
@@ -102,6 +107,26 @@ struct DarcApp: App {
                     }
                 }
                 .keyboardShortcut("\\", modifiers: .command)
+
+                Divider()
+
+                Button("Back") {
+                    store.goBackActiveWebView()
+                }
+                .keyboardShortcut("[", modifiers: .command)
+                .disabled(!store.activeCanGoBack)
+
+                Button("Forward") {
+                    store.goForwardActiveWebView()
+                }
+                .keyboardShortcut("]", modifiers: .command)
+                .disabled(!store.activeCanGoForward)
+
+                Button(store.activeIsLoading ? "Stop Loading" : "Reload Page") {
+                    store.reloadOrStopActiveWebView()
+                }
+                .keyboardShortcut("r", modifiers: .command)
+                .disabled(store.isTownHomepageActive && store.peekWebView == nil)
 
                 Divider()
 

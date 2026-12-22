@@ -136,11 +136,33 @@ public final class ConfigFileStore: @unchecked Sendable {
     // MARK: Load & Atomic Save
 
     public func loadConfig() -> DarcConfig {
+        loadConfigWithMigrationStatus().config
+    }
+
+    public func loadConfigWithMigrationStatus() -> (config: DarcConfig, migratedFromV1: Bool) {
         guard let data = try? Data(contentsOf: configFileURL) else {
-            return DarcConfig()
+            return (DarcConfig(), false)
         }
         let decoder = JSONDecoder()
-        return (try? decoder.decode(DarcConfig.self, from: data)) ?? DarcConfig()
+        guard var decoded = try? decoder.decode(DarcConfig.self, from: data) else {
+            return (DarcConfig(), false)
+        }
+        if decoded.schemaVersion < 2 {
+            decoded.chrome.sidebarAutoHide = true
+            if decoded.chrome.sidebarWidthExpanded == 224 {
+                decoded.chrome.sidebarWidthExpanded = 240
+            }
+            if decoded.chrome.cornerRadius == 16 {
+                decoded.chrome.cornerRadius = 18
+            }
+            if decoded.chrome.sidebarFontFamily.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                decoded.chrome.sidebarFontFamily = "Avenir Next"
+            }
+            decoded.schemaVersion = 2
+            saveConfig(decoded)
+            return (decoded, true)
+        }
+        return (decoded, false)
     }
 
     public func saveConfig(_ config: DarcConfig) {

@@ -162,12 +162,26 @@ public struct ThemeChromeStudioView: View {
             sliderRow("Sidebar Width", value: Binding(
                 get: { store.config.chrome.sidebarWidthExpanded },
                 set: { val in store.updateConfig { $0.chrome.sidebarWidthExpanded = val } }
-            ), range: 180...280, unit: "pt")
+            ), range: 200...300, unit: "pt")
 
             sliderRow("Corner Radius", value: Binding(
                 get: { store.config.chrome.cornerRadius },
                 set: { val in store.updateConfig { $0.chrome.cornerRadius = val } }
-            ), range: 6...22, unit: "px")
+            ), range: 8...24, unit: "px")
+
+            Picker("Sidebar Font", selection: Binding(
+                get: { store.config.chrome.sidebarFontFamily },
+                set: { val in store.updateConfig { $0.chrome.sidebarFontFamily = val } }
+            )) {
+                Text("Avenir Next").tag("Avenir Next")
+                Text("SF Pro").tag("SF Pro")
+                Text("New York").tag("New York")
+                Text("SF Pro Rounded").tag("SF Pro Rounded")
+                Text("Optima").tag("Optima")
+                Text("Charter").tag("Charter")
+            }
+            .pickerStyle(.menu)
+            .font(.system(size: 12))
 
             Toggle("Show RAM Telemetry Badge", isOn: Binding(
                 get: { store.config.chrome.showRamTelemetry },

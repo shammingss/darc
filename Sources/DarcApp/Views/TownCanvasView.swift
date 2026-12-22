@@ -749,7 +749,7 @@ public struct TownCanvasView: View {
             // 2. Explicit 0-FPS Procedural Architectural Vector Canvas.
             //    `opaque: true` skips alpha composition; `colorMode: .nonLinear` forces 8-bit BGRA8Unorm
             //    (halving Retina 2× IOSurface memory vs. 16-bit EDR).
-            Canvas(opaque: true, colorMode: .nonLinear, rendersAsynchronously: false) { context, size in
+            Canvas(opaque: true, colorMode: .nonLinear, rendersAsynchronously: true) { context, size in
                 let _ = cameraEngine.redrawController.frameNonce
                 TownVectorRenderer.render(
                     in: &context,
@@ -1220,16 +1220,17 @@ private struct TownGlancePillsLayer: View {
                         }
                         .padding(.horizontal, 11)
                         .padding(.vertical, 6)
-                        .modifier(
-                            TownGlassSurfaceModifier(
-                                shape: Capsule(),
-                                tint: store.palette.glassPill,
-                                opaqueFallback: store.palette.glassPillOpaque,
-                                rimColor: isHovered ? store.palette.edgeSelected : store.palette.glassRim,
-                                isInteractive: true,
-                                reduceTransparency: reduceTransparency
+                        .background(
+                            reduceTransparency ? store.palette.glassPillOpaque : store.palette.glassPill,
+                            in: Capsule()
+                        )
+                        .overlay(
+                            Capsule().strokeBorder(
+                                isHovered ? store.palette.edgeSelected : store.palette.glassRim,
+                                lineWidth: 1
                             )
                         )
+                        .shadow(color: .black.opacity(0.22), radius: 6, y: 2)
                     }
                     .buttonStyle(.plain)
                     .position(screenPoint)
